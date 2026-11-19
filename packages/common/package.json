@@ -1,0 +1,40 @@
+{
+    "name": "@repo/common",
+    "version": "0.0.0",
+    "type": "module",
+    "publishConfig": {
+        "access": "public"
+    },
+    "files": [
+        "dist/**/*"
+    ],
+    "exports": {
+        "./utils": {
+            "types": "./dist/utils/index.d.ts",
+            "import": "./dist/utils/index.js"
+        },
+        "./types": "./src/types/index.ts",
+        "./constants": {
+            "types": "./dist/constants/index.d.ts",
+            "import": "./dist/constants/index.js"
+        },
+        "./contracts": {
+            "types": "./dist/contracts/index.d.ts",
+            "import": "./dist/contracts/index.js"
+        }
+    },
+    "scripts": {
+        "dev": "tsc -p ./build/tsconfig.build.json -w",
+        "build": "rimraf dist && tsc -p ./build/tsconfig.build.json",
+        "lint": "eslint --fix .",
+        "format": "prettier --write ."
+    },
+    "devDependencies": {
+        "@repo/eslint-config": "workspace:*",
+        "@repo/typescript-config": "workspace:*",
+        "eslint": "catalog:tooling",
+        "rimraf": "catalog:tooling",
+        "typescript": "catalog:tooling",
+        "@types/node": "catalog:tooling"
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "name": "souq",
+    "version": "0.0.0",
+    "type": "module",
+    "scripts": {
+        "dev-server": "pnpm --filter @repo/dev-server run dev",
+        "format": "prettier --write",
+        "lint": "eslint --fix",
+        "prepare": "husky"
+    },
+    "engines": {
+        "node": "26.x"
+    },
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": "12.16.1",
+            "onFail": "download"
+        }
+    },
+    "packageManager": "pnpm@12.16.1",
+    "devDependencies": {
+        "@commitlint/cli": "^21.2.4",
+        "@commitlint/config-conventional": "^21.2.4",
+        "@repo/typescript-config": "workspace:*",
+        "@types/node": "catalog:tooling",
+        "husky": "^9.1.7",
+        "lint-staged": "^17.6.0",
+        "prettier": "^3.9.10",
+        "prettier-plugin-organize-imports": "^4.3.0",
+        "ts-node": "catalog:tooling",
+        "vitest": "^5.1.1",
+        "eslint": "catalog:tooling",
+        "typescript": "catalog:tooling"
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "name": "@repo/eslint-config",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "publishConfig": {
+        "access": "public"
+    },
+    "files": [
+        "dist/**/*"
+    ],
+    "exports": {
+        "./base": {
+            "types": "./dist/base.d.ts",
+            "import": "./dist/base.js"
+        },
+        "./node": {
+            "types": "./dist/node.d.ts",
+            "import": "./dist/node.js"
+        }
+    },
+    "scripts": {
+        "dev": "tsc -p ./build/tsconfig.build.json -w",
+        "build": "rimraf dist & tsc -p ./build/tsconfig.build.json"
+    },
+    "devDependencies": {
+        "@repo/typescript-config": "workspace:*",
+        "@eslint/js": "^10.0.1",
+        "eslint": "catalog:tooling",
+        "eslint-config-prettier": "^10.1.8",
+        "globals": "catalog:tooling",
+        "rimraf": "catalog:tooling",
+        "typescript": "catalog:tooling",
+        "typescript-eslint": "^8.72.1"
+    }
+}

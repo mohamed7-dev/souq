@@ -1,0 +1,14 @@
+{
+    "name": "@repo/dev-server",
+    "private": true,
+    "scripts": {
+        "dev": "tsx --tsconfig ./tsconfig.json ./src/index.ts"
+    },
+    "dependencies": {
+        "@repo/core": "workspace:*"
+    },
+    "devDependencies": {
+        "@repo/typescript-config": "workspace:*",
+        "tsx": "^4.23.15"
+    }
+}

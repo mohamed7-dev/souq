@@ -1,0 +1,64 @@
+{
+    "name": "@repo/core",
+    "version": "0.0.0",
+    "type": "module",
+    "private": true,
+    "files": [
+        "dist/**/*"
+    ],
+    "exports": {
+        ".": "./dist/index.js"
+    },
+    "types": "./dist/index.d.ts",
+    "scripts": {
+        "dev": "tsc -p ./build/tsconfig.build.json -w",
+        "build": "tsc -p ./build/tsconfig.build.json",
+        "lint": "eslint --fix --max-warnings=0",
+        "format": "prettier --write .",
+        "check": "pnpm run lint && pnpm run format",
+        "test": "vitest --config ./vitest.config.mts --run --typecheck"
+    },
+    "dependencies": {
+        "@apollo/server": "^5.5.1",
+        "@as-integrations/express5": "^1.1.2",
+        "@graphql-tools/stitch": "^10.4.2",
+        "@nestjs/apollo": "^14.2.0",
+        "@nestjs/common": "^12.3.3",
+        "@nestjs/core": "^12.3.3",
+        "@nestjs/graphql": "^14.2.0",
+        "@nestjs/platform-express": "^12.3.3",
+        "@nestjs/typeorm": "^12.0.2",
+        "@repo/common": "workspace:*",
+        "bcryptjs": "^3.0.3",
+        "chokidar": "^6.0.0",
+        "dotenv": "^18.0.9",
+        "express": "^5.3.0",
+        "graphql": "^17.1.0",
+        "graphql-fields": "^2.0.3",
+        "graphql-scalars": "^2.0.1",
+        "graphql-tag": "^2.12.7",
+        "graphql-upload": "^18.0.1",
+        "i18next": "^26.7.2",
+        "i18next-fs-backend": "^2.6.10",
+        "i18next-http-middleware": "^3.10.0",
+        "i18next-icu": "^2.6.1",
+        "image-size": "^2.0.4",
+        "mime-types": "^3.0.2",
+        "ms": "^2.1.3",
+        "nanoid": "^6.0.2",
+        "pg": "^8.23.1",
+        "picocolors": "^1.1.1",
+        "reflect-metadata": "^0.2.2",
+        "rxjs": "^7.8.2",
+        "typeorm": "^1.1.2"
+    },
+    "devDependencies": {
+        "@repo/eslint-config": "workspace:*",
+        "@repo/typescript-config": "workspace:*",
+        "@types/express": "^5.0.6",
+        "@types/graphql-upload": "^17.0.0",
+        "@types/mime-types": "^3.0.1",
+        "@types/ms": "^2.1.0",
+        "concurrently": "catalog:tooling"
+    }
+}
