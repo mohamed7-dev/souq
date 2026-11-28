@@ -3,6 +3,7 @@ import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { getAppConfig, setAppConfig } from './config/app-config-api.js';
 import { PartialAppConfig, RuntimeAppConfig } from './config/app-config.js';
+import { Logger } from './logger/logger.js';
 
 export async function bootstrap(
     appConfigOptions?: PartialAppConfig,
@@ -10,16 +11,20 @@ export async function bootstrap(
 ): Promise<NestExpressApplication> {
     const finalConfig = await runPreConfig(appConfigOptions);
 
+    Logger.setLoggerStrategy(finalConfig.systemOptions.loggerStrategy);
+    Logger.info(`Bootstrapping Server (pid: ${process.pid})...`);
+
     const { host, port } = finalConfig.apiOptions;
     const app = await NestFactory.create<NestExpressApplication>(
         await import('./app.module.js').then(mod => mod.AppModule),
         {
+            logger: new Logger(),
             ...nestAppConfigOptions,
         },
     );
 
     await app.listen(port, host, () => {
-        console.log(`Server started listening on port ${port}`);
+        Logger.info(`Server bootstrapped successfully and started listening on ${host}:${port}`);
     });
 
     return app;

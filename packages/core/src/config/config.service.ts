@@ -1,17 +1,27 @@
 import { Injectable } from '@nestjs/common';
-import { getAppConfig } from './app-config-api.js';
+import { getAppConfig, getAppConfigSync } from './app-config-api.js';
 import { RuntimeAppConfig } from './app-config.js';
 
 @Injectable()
 export class ConfigService {
     private resolvedAppConfig: RuntimeAppConfig;
+
     constructor() {
-        void getAppConfig().then(config => {
-            this.resolvedAppConfig = config;
-        });
+        const appConfig = getAppConfigSync();
+        if (appConfig) {
+            this.resolvedAppConfig = appConfig;
+        } else {
+            void getAppConfig().then(config => {
+                this.resolvedAppConfig = config;
+            });
+        }
     }
 
-    get apiConfigOptions(): RuntimeAppConfig['apiOptions'] {
+    get apiOptions(): RuntimeAppConfig['apiOptions'] {
         return this.resolvedAppConfig.apiOptions;
+    }
+
+    get systemOptions(): RuntimeAppConfig['systemOptions'] {
+        return this.resolvedAppConfig.systemOptions;
     }
 }

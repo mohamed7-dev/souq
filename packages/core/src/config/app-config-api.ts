@@ -19,6 +19,10 @@ export async function getAppConfig(): Promise<RuntimeAppConfig> {
     }
 }
 
+export function getAppConfigSync(): RuntimeAppConfig | undefined {
+    return resolvedAppConfig;
+}
+
 export async function cacheAppConfig(): Promise<void> {
     if (!resolvedAppConfig) return;
     await import('./default-app-config.js').then(mod => mod.defaultAppConfig);
