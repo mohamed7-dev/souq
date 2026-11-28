@@ -17,7 +17,7 @@ This project is building an e-commerce application. Key features:
 - The project is a pnpm monorepo workspace.
 - Packages are:
     - core: the backend of the project, it maintains both server, and worker processes.
-    - common: the shared constants, utils, dtos, and types.
+    - common: the shared constants, utils, contracts, and types.
     - eslint-config: it maintains shared eslint configurations.
     - ts-config: it maintains shared typescript configurations.
     - testing: it maintains testing utilities for e2e testing.
@@ -43,9 +43,8 @@ This project is building an e-commerce application. Key features:
 
 ## Limitations
 
-- the golden rule is you mustn't sacrifice any point in the architecture at any point during the work.
-- relying on AWS doesn't mean that it should be hardcoded into the source code, it should be treated as the default
-  strategy for handling different aspects of the app while remaining swappable at any time.
+- the golden rule is that you mustn't sacrifice any point in the architecture at any point during the work.
+- relying on AWS doesn't mean that it should be hardcoded into the source code, it should be treated as the default strategy for handling different aspects of the app while remaining swappable at any time.
 
 ## Technology Stack
 

@@ -27,6 +27,7 @@ export const config = defineConfig([
             '@typescript-eslint/no-unsafe-assignment': 'off',
             '@typescript-eslint/no-unsafe-return': 'off',
             '@typescript-eslint/no-for-in-array': 'off',
+            '@typescript-eslint/no-unsafe-function-type': 'off',
         },
     },
 ]);
