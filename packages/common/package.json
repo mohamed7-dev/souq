@@ -32,6 +32,7 @@
     "devDependencies": {
         "@repo/eslint-config": "workspace:*",
         "@repo/typescript-config": "workspace:*",
+        "@repo/testing": "workspace:*",
         "eslint": "catalog:tooling",
         "rimraf": "catalog:tooling",
         "typescript": "catalog:tooling",
