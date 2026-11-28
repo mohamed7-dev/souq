@@ -1,0 +1,13 @@
+import { config as base } from '@repo/eslint-config/node';
+import { defineConfig } from 'eslint/config';
+
+export default defineConfig([
+    ...base,
+    {
+        languageOptions: {
+            parserOptions: {
+                tsconfigRootDir: import.meta.dirname,
+            },
+        },
+    },
+]);

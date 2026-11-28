@@ -1,6 +1,7 @@
 {
     "name": "@repo/dev-server",
     "private": true,
+    "type": "module",
     "scripts": {
         "dev": "tsx --tsconfig ./tsconfig.json ./src/index.ts"
     },
@@ -9,6 +10,6 @@
     },
     "devDependencies": {
         "@repo/typescript-config": "workspace:*",
-        "tsx": "^4.23.15"
+        "@repo/eslint-config": "workspace:*"
     }
 }
