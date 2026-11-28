@@ -1,0 +1,22 @@
+{
+    "name": "@repo/testing",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "publishConfig": {
+        "access": "public"
+    },
+    "exports": {
+        "./vitest": {
+            "import": "./dist/vitest/index.js"
+        }
+    },
+    "scripts": {
+        "build": "rimraf ./dist && tsc --project ./build/tsconfig.build.json"
+    },
+    "devDependencies": {
+        "@repo/eslint-config": "workspace:*",
+        "@repo/typescript-config": "workspace:*",
+        "rimraf": "catalog:tooling"
+    }
+}
