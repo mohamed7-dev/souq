@@ -15,6 +15,10 @@ export class Logger implements LoggerService {
         return _instance;
     }
 
+    static get loggerStrategy(): LoggerStrategy {
+        return Logger._strategy;
+    }
+
     /**@internal */
     log(message: any, context?: string, meta?: Record<string, unknown>): void {
         this.instance.info(message, context, meta);
@@ -41,15 +45,15 @@ export class Logger implements LoggerService {
     }
 
     static debug(message: string, context?: string, meta?: Record<string, unknown>): void {
-        Logger._strategy.debug(message, context, meta);
+        Logger.loggerStrategy.debug(message, context, meta);
     }
     static info(message: string, context?: string, meta?: Record<string, unknown>): void {
-        Logger._strategy.info(message, context, meta);
+        Logger.loggerStrategy.info(message, context, meta);
     }
     static warn(message: string, context?: string, meta?: Record<string, unknown>): void {
-        Logger._strategy.warn(message, context, meta);
+        Logger.loggerStrategy.warn(message, context, meta);
     }
     static error(message: string, context?: string, meta?: Record<string, unknown>): void {
-        Logger._strategy.error(message, context, meta);
+        Logger.loggerStrategy.error(message, context, meta);
     }
 }

@@ -24,4 +24,12 @@ export class ConfigService {
     get systemOptions(): RuntimeAppConfig['systemOptions'] {
         return this.resolvedAppConfig.systemOptions;
     }
+
+    get persistenceOptions(): RuntimeAppConfig['persistenceOptions'] {
+        return this.resolvedAppConfig.persistenceOptions;
+    }
+
+    get dbConnectionOptions(): RuntimeAppConfig['persistenceOptions']['connectionOptions'] {
+        return this.resolvedAppConfig.persistenceOptions.connectionOptions;
+    }
 }

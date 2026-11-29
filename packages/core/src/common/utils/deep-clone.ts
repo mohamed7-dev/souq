@@ -1,4 +1,4 @@
-import { isObjectLiteral } from './type-validators.js';
+import { isClassInstance, isObjectLiteral } from './type-validators.js';
 
 export function deepClone<Input extends string | number | any[] | object>(input: Input): Input {
     if (Array.isArray(input)) {
@@ -9,7 +9,7 @@ export function deepClone<Input extends string | number | any[] | object>(input:
         return output;
     }
 
-    if (isObjectLiteral(input)) {
+    if (isObjectLiteral(input) && !isClassInstance(input)) {
         const output: any = {};
         for (const key in input) {
             // eslint-disable-next-line no-prototype-builtins

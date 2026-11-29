@@ -10,7 +10,6 @@ export async function bootstrap(
     nestAppConfigOptions?: NestApplicationOptions,
 ): Promise<NestExpressApplication> {
     const finalConfig = await runPreConfig(appConfigOptions);
-
     Logger.setLoggerStrategy(finalConfig.systemOptions.loggerStrategy);
     Logger.info(`Bootstrapping Server (pid: ${process.pid})...`);
 
@@ -31,10 +30,7 @@ export async function bootstrap(
 }
 
 async function runPreConfig(appConfigOptions?: PartialAppConfig): Promise<RuntimeAppConfig> {
-    if (appConfigOptions) {
-        await setAppConfig(appConfigOptions);
-    }
-
+    await setAppConfig(appConfigOptions);
     const appConfig = await getAppConfig();
 
     return appConfig;

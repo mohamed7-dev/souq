@@ -121,4 +121,21 @@ describe('mergeAppConfig()', () => {
         expect(mergeAppConfig(dest as any, src as any).strategy).toBeInstanceOf(Strategy2);
         expect(mergeAppConfig(dest as any, src as any).strategy.name).toBe('strategy-2');
     });
+
+    it('preserves class instance methods when cloning the destination', () => {
+        class LoggerStrategy {
+            info(): string {
+                return 'logged';
+            }
+        }
+
+        const dest = {
+            loggerStrategy: new LoggerStrategy(),
+            kept: true,
+        };
+        const mergedConfig = mergeAppConfig(dest as any, { kept: false } as any);
+
+        expect(mergedConfig.loggerStrategy).toBeInstanceOf(LoggerStrategy);
+        expect(mergedConfig.loggerStrategy.info()).toBe('logged');
+    });
 });

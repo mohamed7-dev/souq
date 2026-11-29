@@ -3,11 +3,13 @@ import { mergeAppConfig } from './merge-config.js';
 
 let resolvedAppConfig: RuntimeAppConfig | undefined = undefined;
 
-export async function setAppConfig(userConfig: PartialAppConfig): Promise<void> {
+export async function setAppConfig(userConfig?: PartialAppConfig): Promise<void> {
     if (!resolvedAppConfig) {
         resolvedAppConfig = await resolveDefaultAppConfig();
     }
-    resolvedAppConfig = mergeAppConfig(resolvedAppConfig, userConfig);
+    if (userConfig) {
+        resolvedAppConfig = mergeAppConfig(resolvedAppConfig, userConfig);
+    }
 }
 
 export async function getAppConfig(): Promise<RuntimeAppConfig> {

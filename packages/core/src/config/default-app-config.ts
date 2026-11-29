@@ -9,4 +9,10 @@ export const defaultAppConfig: RuntimeAppConfig = {
     systemOptions: {
         loggerStrategy: new StdoutLoggerStrategy(),
     },
+    persistenceOptions: {
+        connectionOptions: {
+            synchronize: false,
+            type: 'postgres',
+        },
+    },
 };
