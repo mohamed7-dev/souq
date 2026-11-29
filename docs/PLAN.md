@@ -4,7 +4,7 @@ Status: `[ ]` not started, `[-]` in progress, `[x]` complete, `[!]` blocked.
 
 No task is complete until its acceptance criteria pass.
 
-## Phase 1
+## Phase 1 __ Monorepo Setup
 
 - [x] Setup pnpm monorepo.
 - [x] Configure vscode settings to enforce local prettier, and typescript versions.
@@ -39,3 +39,20 @@ No task is complete until its acceptance criteria pass.
 
 - [x] nestjs uses the custom logger internally.
 - [x] the log level of the `StdoutLoggerStrategy` can be configured in different environments.
+
+## Phase 3 __ Getting Database Ready
+
+- [x] add `persistenceOptions` option to the config object with a getter in the `ConfigService`.
+- [x] default database connection options uses `postgresql`, with `pg` driver.
+- [x] the runtime connection options are externalized to the hosting env.
+- [x] create `DatabaseModule` that reads the configured connection options, and instantiate
+      `typeorm` dynamic module.
+- [x] create `DatabaseService` that offers a getter for the `#typeorm.DataSource`.
+- [x] import `DatabaseModule` from the `AppModule`.
+- [x] `dev-server` configures the connection options to connect to a dev database.
+- [x] create `TypeormLogger` that uses the `Logger` to implement `#typeorm.Logger` interface.
+
+### Acceptance Criteria
+
+- [x] `dev-server` bootstraps nestjs server successfully.
+- [x] `typeorm` connects to the containerized database successfully.

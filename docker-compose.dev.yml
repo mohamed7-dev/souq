@@ -1,0 +1,19 @@
+services:
+  postgres_db:
+    image: postgres:16-alpine
+    volumes:
+      - postgres_db_data:/var/lib/postgresql/data
+    ports:
+      - "6543:5432"
+    environment:
+      POSTGRES_DB: souq
+      POSTGRES_USER: souq
+      POSTGRES_PASSWORD: souq
+    labels:
+      - "io.souq.create.name=souq"
+
+volumes:
+  postgres_db_data:
+    driver: local
+    labels:
+      - "io.souq.create.name=souq"
