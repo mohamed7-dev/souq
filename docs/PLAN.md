@@ -56,3 +56,19 @@ No task is complete until its acceptance criteria pass.
 
 - [x] `dev-server` bootstraps nestjs server successfully.
 - [x] `typeorm` connects to the containerized database successfully.
+
+## Phase 4 __ Getting API Ready
+
+- [x] modify `apiOptions` option of the config object to separate admin, and storefront apis.
+- [x] create `StorefrontApiModule` that encapsulates the storefront api resolvers and controllers.
+- [x] create `AdminApiModule` that encapsulates the admin api resolvers and controllers.
+- [x] create `ApiModule` that imports `AdminApiModule`, and `StorefrontApiModule`.
+- [x] import `ApiModule` from the `AppModule`.
+- [x] `ApiModule` instantiates two instances of the graphql modules asynchronously.
+- [x] move default port and host to the common package constants.
+
+### Acceptance Criteria
+
+- [x] `dev-server` bootstraps nestjs server successfully.
+- [x] the two graphql APIs are accessible on the configured paths.
+- [x] default apollo playground is accessible on the configured paths.
