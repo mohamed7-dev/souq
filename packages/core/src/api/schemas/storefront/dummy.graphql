@@ -1,0 +1,7 @@
+type Query {
+    get(id: String!): String!
+}
+
+type Mutation {
+    update(id: String!): String!
+}

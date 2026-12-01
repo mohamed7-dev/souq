@@ -12,7 +12,7 @@
     "types": "./dist/index.d.ts",
     "scripts": {
         "dev": "tsc -p ./build/tsconfig.build.json -w",
-        "build": "tsc -p ./build/tsconfig.build.json",
+        "build": "rimraf ./dist && tsc -p ./build/tsconfig.build.json && tsx ./build/copy-static-assets.ts",
         "lint": "eslint --fix --max-warnings=0",
         "format": "prettier --write .",
         "check": "pnpm run lint && pnpm run format",

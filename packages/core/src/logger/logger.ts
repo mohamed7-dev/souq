@@ -27,6 +27,12 @@ export class Logger implements LoggerService {
     /**@internal */
     error(message: any, context?: string, meta?: Record<string, unknown>): void {
         this.instance.error(message, context, meta);
+        if (message instanceof Error) {
+            const err = message;
+            this.instance.error(err.message, context, { stack: err.stack });
+        } else {
+            this.instance.error(message, context, meta);
+        }
     }
 
     /**@internal */
